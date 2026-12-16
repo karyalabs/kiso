@@ -132,6 +132,15 @@ final class DecodeException implements Exception {
   /// [ResultCode.invalid] or [ResultCode.unsupportedVersion].
   final ResultCode code;
 
+  /// This failure with [prefix] put in front of its [path], for a decoder
+  /// that calls a nested decoder: `e.under('/items/3')`.
+  DecodeException under(String prefix, {Object? source}) => DecodeException(
+    message,
+    code: code,
+    path: '$prefix$path',
+    source: source ?? this.source,
+  );
+
   /// What was wrong.
   final String message;
 

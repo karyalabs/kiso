@@ -46,12 +46,7 @@ final class Patch<Op> {
       try {
         decoded.add(decodeOp(ops[i]));
       } on DecodeException catch (e) {
-        throw DecodeException(
-          e.message,
-          code: e.code,
-          path: '/ops/$i${e.path}',
-          source: json,
-        );
+        throw e.under('/ops/$i', source: json);
       }
     }
     return Patch(baseRevision: base, ops: decoded);

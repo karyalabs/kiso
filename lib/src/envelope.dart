@@ -198,12 +198,7 @@ final class JsonFormat<T> {
     try {
       value = _decode(body);
     } on DecodeException catch (e) {
-      throw DecodeException(
-        e.message,
-        code: e.code,
-        path: '/body${e.path}',
-        source: json,
-      );
+      throw e.under('/body', source: json);
     } on Object catch (error) {
       throw _invalid('Could not decode body: $error', '/body', json);
     }

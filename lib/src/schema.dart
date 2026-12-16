@@ -98,7 +98,8 @@ sealed class Schema {
     String? description,
   }) = ObjectSchema;
 
-  /// A value that matches at least one of [variants].
+  /// A value that matches at least one of [variants]. With no variants,
+  /// nothing matches.
   const factory Schema.anyOf(List<Schema> variants, {String? description}) =
       AnyOfSchema;
 
@@ -121,8 +122,10 @@ sealed class Schema {
   final String? description;
 
   /// This schema, or `null`.
-  Schema nullable() =>
-      AnyOfSchema([this, const NullSchema()], description: description);
+  ///
+  /// The description stays on this schema, so it appears once in
+  /// [toJsonSchema].
+  Schema nullable() => AnyOfSchema([this, const NullSchema()]);
 
   /// Every way [value] fails this schema; empty when it is valid.
   List<SchemaError> validate(Object? value) {
@@ -404,8 +407,7 @@ final class ObjectSchema extends Schema {
 /// See [Schema.anyOf].
 final class AnyOfSchema extends Schema {
   /// See [Schema.anyOf].
-  const AnyOfSchema(this.variants, {super.description})
-    : assert(variants.length > 0, 'anyOf needs at least one variant');
+  const AnyOfSchema(this.variants, {super.description});
 
   /// The schemas a value may match.
   final List<Schema> variants;
@@ -434,8 +436,7 @@ final class AnyOfSchema extends Schema {
 /// See [Schema.tagged].
 final class TaggedSchema extends Schema {
   /// See [Schema.tagged].
-  const TaggedSchema(this.tag, this.variants, {super.description})
-    : assert(variants.length > 0, 'tagged needs at least one variant');
+  const TaggedSchema(this.tag, this.variants, {super.description});
 
   /// The field that names the variant.
   final String tag;
