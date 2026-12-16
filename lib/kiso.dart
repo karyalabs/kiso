@@ -2,7 +2,7 @@
 /// versioned envelopes, revisions, result codes and patches.
 ///
 /// kiso has no dependencies and no Flutter. The conventions behind each type
-/// are in `docs/0001-conventions.md`.
+/// are in `doc/0001-conventions.md`.
 library;
 
 export 'src/envelope.dart' show Envelope, JsonFormat, Migration;

@@ -168,7 +168,9 @@ final class JsonFormat<T> {
   ///
   /// Throws [DecodeException] with [ResultCode.unsupportedVersion] for a
   /// version outside [oldestVersion]..[version], and with
-  /// [ResultCode.invalid] for anything else that is wrong.
+  /// [ResultCode.invalid] for anything else that is wrong. A
+  /// [DecodeException] thrown by the body decoder gets `/body` put in front
+  /// of its path, so decoders write paths relative to the body.
   Envelope<T> decode(Object? json) {
     final raw = Envelope.fromJson(json);
     if (raw.format != name) {
@@ -195,8 +197,8 @@ final class JsonFormat<T> {
     final T value;
     try {
       value = _decode(body);
-    } on DecodeException {
-      rethrow;
+    } on DecodeException catch (e) {
+      throw e.under('/body', source: json);
     } on Object catch (error) {
       throw _invalid('Could not decode body: $error', '/body', json);
     }
