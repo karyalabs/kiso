@@ -2,12 +2,12 @@ name: kiso
 description: >-
   Shared foundation types for Dart: stable ids, JSON values and schemas,
   versioned envelopes, revisions, result codes, and tree and value patches.
-version: 0.1.0-dev.1
+version: 0.1.0-dev.2
 repository: https://github.com/karyalabs/kiso
 issue_tracker: https://github.com/karyalabs/kiso/issues
 
 environment:
-  sdk: '>=3.11.0 <4.0.0'
+  sdk: '>=3.14.0 <4.0.0'
 
 dev_dependencies:
   lints: ^6.0.0

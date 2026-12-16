@@ -17,7 +17,7 @@ jobs:
         with:
           # The pubspec floor. Newer SDKs are covered by the packages that
           # depend on kiso.
-          sdk: 3.11.0
+          sdk: 3.14.0
       - run: dart pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: dart analyze --fatal-infos
