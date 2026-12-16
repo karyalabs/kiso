@@ -8,7 +8,7 @@ patches, and nothing else. If you use one of the packages above on its own,
 you get kiso as a small transitive dependency and never need to learn it.
 
 The rules behind each type are in
-[docs/0001-conventions.md](docs/0001-conventions.md).
+[doc/0001-conventions.md](doc/0001-conventions.md).
 
 ## At a glance
 
