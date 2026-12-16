@@ -104,17 +104,15 @@ final class JsonFormat<T> {
   /// [migrations] maps each older version `n` to the step that turns an
   /// `n` body into an `n + 1` body. Every version from the oldest migration
   /// up to [version] must have one. [schema], when given, checks the body
-  /// after migration and before [decode].
+  /// after migration and before `decode`.
   JsonFormat(
     this.name, {
     required this.version,
-    required T Function(Object? body) decode,
-    required Object? Function(T value) encode,
+    required this._decode,
+    required this._encode,
     Map<int, Migration> migrations = const {},
     this.schema,
-  }) : _decode = decode,
-       _encode = encode,
-       migrations = Map.unmodifiable(migrations) {
+  }) : migrations = Map.unmodifiable(migrations) {
     if (name.trim().isEmpty) {
       throw ArgumentError.value(name, 'name', 'Must not be blank.');
     }
